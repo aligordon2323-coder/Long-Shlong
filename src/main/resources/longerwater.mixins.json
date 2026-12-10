@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "com.example.longerwater.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["FlowingFluidMixin", "LiquidBlockMixin", "WaterFlowingMixin", "WaterFluidMixin"],
+	"injectors": { "defaultRequire": 1 }
+}
