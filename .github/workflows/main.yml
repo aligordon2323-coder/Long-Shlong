@@ -12,6 +12,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.8.2'
+      - name: use a Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'EOF'
+          def swap = { repo ->
+              if (repo instanceof MavenArtifactRepository && repo.url.host == 'repo.maven.apache.org') {
+                  repo.url = new URI('https://maven-central.storage-download.googleapis.com/maven2/')
+              }
+          }
+          beforeSettings { settings -> settings.pluginManagement.repositories.all(swap) }
+          allprojects {
+              buildscript.repositories.all(swap)
+              repositories.all(swap)
+          }
+          EOF
       - run: gradle build
       - uses: actions/upload-artifact@v7
         with:
